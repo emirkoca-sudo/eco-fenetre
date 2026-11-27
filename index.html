@@ -53,7 +53,7 @@
             --shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.7);
         }
 
-- { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif;
@@ -243,90 +243,6 @@
         .hero-zone { display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 0.9rem; color: var(--ink-soft); }
         .hero-zone i { color: var(--oak); }
 
-        /* Scène 3D de la fenêtre */
-        .hero-window-wrap { margin-top: 8px; }
-        .stage-box {
-            position: relative; aspect-ratio: 4/5; max-height: 620px; margin: 0 auto; border-radius: 22px;
-            background: radial-gradient(circle at 50% 46%, rgba(34,180,207,0.22), rgba(22,196,127,0.08) 48%, transparent 72%);
-        }
-        .stage-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; z-index: 2; }
-        .stage-canvas canvas { display: block; width: 100%; height: 100%; cursor: grab; }
-        .stage-canvas canvas:active { cursor: grabbing; }
-        .has-3d .stage-canvas { opacity: 1; }
-        .has-3d .hero-window-frame.fallback { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
-
-        .float-badge {
-            position: absolute; z-index: 3; pointer-events: none;
-            display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 40px;
-            background: rgba(247, 243, 236, 0.84); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--line); box-shadow: var(--shadow);
-            font-size: 0.78rem; font-weight: 600; color: var(--ink);
-            animation: floaty 6s ease-in-out infinite alternate;
-        }
-        [data-bs-theme="dark"] .float-badge { background: rgba(20, 24, 19, 0.8); }
-        .float-badge i { color: var(--sauge); }
-        [data-bs-theme="dark"] .float-badge i { color: var(--vivid-a); }
-        .fb-1 { top: 12px; left: 10px; }
-        .fb-2 { bottom: 12px; right: 10px; animation-delay: -3s; }
-        @keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-7px); } }
-        @media (prefers-reduced-motion: reduce) { .float-badge { animation: none; } }
-
-        .stage-hint { text-align: center; font-size: 0.82rem; color: var(--ink-soft); margin: 12px 0 0; }
-        .stage-ui { margin-top: 14px; display: flex; flex-direction: column; gap: 14px; }
-        .finish-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .finish-label { font-size: 0.9rem; color: var(--ink-soft); }
-        .finish-label strong { color: var(--ink); font-weight: 600; }
-        .swatches { display: flex; gap: 12px; }
-        .sw {
-            width: 36px; height: 36px; border-radius: 50%; background: var(--c); border: 2px solid var(--line); padding: 0;
-            box-shadow: inset 0 2px 3px rgba(255,255,255,0.35), inset 0 -4px 6px rgba(0,0,0,0.18);
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
-        .sw[aria-pressed="true"] { transform: scale(1.1); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--sauge), inset 0 2px 3px rgba(255,255,255,0.35), inset 0 -4px 6px rgba(0,0,0,0.18); }
-        .stage-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .stage-actions .btn-sm-eco { flex: 1 1 150px; }
-
-        /* Version de secours (sans 3D) : la fenêtre CSS d'origine */
-        .hero-window-frame {
-            position: absolute; inset: 0; width: 100%; border-radius: 8px; overflow: hidden;
-            border: 12px solid var(--ink); box-shadow: var(--shadow); perspective: 1400px;
-        }
-        .hero-scene {
-            position: absolute; inset: 0;
-            background:
-                radial-gradient(circle at 74% 18%, #FCE7B0 0%, rgba(252,231,176,0) 32%),
-                linear-gradient(180deg, #CDE7E4 0%, #B7D9D1 38%, #DCCB9C 78%, #C9AE79 100%);
-        }
-        .hero-scene::before {
-            content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 34%;
-            background: var(--sauge); opacity: 0.85;
-            clip-path: polygon(0% 60%, 18% 30%, 34% 55%, 52% 20%, 68% 48%, 86% 15%, 100% 42%, 100% 100%, 0% 100%);
-        }
-        .hero-scene.painted::before { display: none; }
-        .hero-shine {
-            position: absolute; top: 0; bottom: 0; width: 35%; z-index: 7; pointer-events: none;
-            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
-            transform: translateX(-160%); animation: shine 5.5s ease-in-out infinite; animation-delay: 2.4s;
-            mix-blend-mode: overlay;
-        }
-        @keyframes shine { 0%, 58% { transform: translateX(-160%); } 100% { transform: translateX(260%); } }
-        .mullion-v, .mullion-h { position: absolute; background: var(--ink); z-index: 4; }
-        .mullion-v { left: 50%; top: 0; bottom: 0; width: 7px; transform: translateX(-50%); }
-        .mullion-h { top: 50%; left: 0; right: 0; height: 7px; transform: translateY(-50%); }
-        .shutter {
-            position: absolute; top: 0; bottom: 0; width: 50%; z-index: 6;
-            background: repeating-linear-gradient(var(--oak) 0px, var(--oak) 15%, #A06F3E 15%, #A06F3E 17%);
-            box-shadow: inset 0 0 0 3px rgba(0,0,0,0.08);
-        }
-        .shutter-left { left: 0; transform-origin: left center; animation: openLeft 1.3s cubic-bezier(.65,0,.25,1) 0.35s both; }
-        .shutter-right { right: 0; transform-origin: right center; animation: openRight 1.3s cubic-bezier(.65,0,.25,1) 0.35s both; }
-        @keyframes openLeft { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(-112deg); box-shadow: none; } }
-        @keyframes openRight { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(112deg); box-shadow: none; } }
-        @media (prefers-reduced-motion: reduce) {
-            .shutter-left, .shutter-right { animation: none; transform: rotateY(112deg); opacity: 0; }
-            .hero-shine { animation: none; opacity: 0; }
-        }
-
         /* ============ STATS ============ */
         .stats-row { padding: 26px 0 10px; }
         .stat-block {
@@ -484,10 +400,6 @@
         .contact-banner i { font-size: 1.6rem; }
         .contact-banner h3 { margin: 0 0 2px; font-size: 1.15rem; font-weight: 700; }
         .contact-banner p { margin: 0; font-size: 0.88rem; opacity: 0.85; }
-        .finish-note {
-            border: 1.5px solid var(--sauge); border-radius: 14px; padding: 14px 18px; margin: -10px 0 20px;
-            font-size: 0.92rem; background: var(--paper-soft);
-        }
 
         .contact-line {
             border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 12px;
@@ -552,7 +464,7 @@
         <div class="container">
             <a class="navbar-brand fs-4 d-flex align-items-center" href="#">
                 <img src="images/a.jpeg" alt="Logo Eco Fenêtre" class="nav-logo">
-                <span class="brand-oak">Eco</span> Fenêtre
+                <span class="brand-oak">Eco</span> Fenêtre
             </a>
             <div class="ms-auto d-flex align-items-center gap-2">
                 <button class="btn-primary-eco d-none d-lg-inline-flex py-2 px-3" style="font-size:0.88rem;" onclick="activateTab('contact')">Devis gratuit</button>
@@ -593,7 +505,7 @@
             <section class="hero">
                 <div class="container">
                     <div class="row align-items-center g-5">
-                        <div class="col-lg-6">
+                        <div class="col-lg-8">
                             <div class="hero-kicker"><span class="cross-mark"></span>Artisan menuisier certifié RGE — Nemours, 77</div>
                             <h1>Une menuiserie pensée pour votre maison, posée par des artisans d'ici</h1>
                             <p class="hero-lead">Fenêtres, volets, portes et baies vitrées sur mesure, fabriqués en France et installés par une équipe certifiée RGE. Du premier rendez-vous à la pose, on vous parle directement, sans commercial.</p>
@@ -602,39 +514,6 @@
                                 <a href="tel:0987568180" class="btn-outline-eco"><i class="fa-solid fa-phone me-2"></i>09 87 56 81 80</a>
                             </div>
                             <div class="hero-zone"><i class="fa-solid fa-location-dot"></i>Intervention à Nemours et dans tout le Sud Seine-et-Marne</div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="hero-window-wrap" id="stage3d">
-                                <div class="stage-box">
-                                    <div class="hero-window-frame fallback">
-                                        <div class="hero-scene"></div>
-                                        <div class="mullion-v"></div>
-                                        <div class="mullion-h"></div>
-                                        <div class="shutter shutter-left"></div>
-                                        <div class="shutter shutter-right"></div>
-                                        <div class="hero-shine"></div>
-                                    </div>
-                                    <div class="stage-canvas"></div>
-                                    <span class="float-badge fb-1"><i class="fa-solid fa-shield-halved"></i>Certifié RGE</span>
-                                    <span class="float-badge fb-2"><i class="fa-solid fa-flag"></i>Fabriqué en France</span>
-                                </div>
-                                <p class="stage-hint" id="stageHint" hidden>Faites glisser pour tourner la fenêtre, touchez-la pour l'ouvrir.</p>
-                                <div class="stage-ui" id="stageUI" hidden>
-                                    <div class="finish-row">
-                                        <span class="finish-label">Finition : <strong id="finishName">Blanc</strong></span>
-                                        <div class="swatches" role="group" aria-label="Couleur du cadre">
-                                            <button type="button" class="sw" data-finish="blanc" style="--c:#EDEBE5" aria-label="Blanc" aria-pressed="true"></button>
-                                            <button type="button" class="sw" data-finish="anthracite" style="--c:#3A3F43" aria-label="Anthracite" aria-pressed="false"></button>
-                                            <button type="button" class="sw" data-finish="chene" style="--c:#B9814E" aria-label="Chêne doré" aria-pressed="false"></button>
-                                            <button type="button" class="sw" data-finish="sauge" style="--c:#3F5D4E" aria-label="Vert sauge" aria-pressed="false"></button>
-                                        </div>
-                                    </div>
-                                    <div class="stage-actions">
-                                        <button type="button" class="btn-outline-eco btn-sm-eco" id="toggleSash"><i class="fa-solid fa-door-open me-2"></i><span>Ouvrir la fenêtre</span></button>
-                                        <button type="button" class="btn-primary-eco btn-sm-eco" id="finishQuote">Devis avec cette finition</button>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -813,9 +692,9 @@
 
                 <div class="row g-4 mb-5">
                     <div class="col-md-4">
-                        <a href="https://www.instagram.com/eco_fenetre77/" target="_blank" class="social-card">
+                        <a href="https://www.instagram.com/eco_fenetre_77/" target="_blank" class="social-card">
                             <i class="fa-brands fa-instagram icon-social"></i>
-                            <h3>@eco_fenetre77</h3>
+                            <h3>@eco_fenetre_77</h3>
                             <p>Suivez nos poses de fenêtres, volets et baies vitrées au fil des chantiers.</p>
                         </a>
                     </div>
@@ -859,8 +738,6 @@
                     <div><h3>Devis gratuit sous 24h</h3><p>Décrivez-nous votre projet, nous revenons vers vous rapidement.</p></div>
                 </div>
 
-                <p class="finish-note" id="finishNote" hidden>Finition choisie : <strong></strong>. Elle sera mentionnée dans votre mail de demande de devis.</p>
-
                 <a href="https://www.google.com/maps/search/?api=1&query=18+Rue+Gaston+Darley+77140+Nemours" target="_blank" class="contact-line">
                     <span class="contact-icon"><i class="fa-solid fa-map-pin"></i></span>
                     <span><strong>18 Rue Gaston Darley, 77140 Nemours</strong><small>Ouvrir dans Google Maps</small></span>
@@ -901,7 +778,7 @@
                 </div>
                 <div class="col-md-4 text-center text-md-end">
                     <div class="d-flex justify-content-center justify-content-md-end gap-3">
-                        <a href="https://www.instagram.com/eco_fenetre77/" target="_blank" class="footer-social"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/eco_fenetre_77/" target="_blank" class="footer-social"><i class="fa-brands fa-instagram"></i></a>
                         <a href="https://www.facebook.com/profile.php?id=61590078922037" target="_blank" class="footer-social"><i class="fa-brands fa-facebook-f"></i></a>
                         <a href="https://www.tiktok.com/@eco.fenetre_77140" target="_blank" class="footer-social"><i class="fa-brands fa-tiktok"></i></a>
                     </div>
@@ -914,86 +791,6 @@
 
     <script>
         var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-        /* ---------- Paysage dans les fenêtres ----------
-           Pour utiliser votre propre photo : ajoutez images/paysage.jpg (sinon un paysage peint s'affiche) */
-        var landscapeCanvas = (function () {
-            var W = 512, H = 700, hz = 470;
-            var c = document.createElement('canvas'); c.width = W; c.height = H;
-            var x = c.getContext('2d');
-
-            var sky = x.createLinearGradient(0, 0, 0, hz);
-            sky.addColorStop(0, '#2d6f9e'); sky.addColorStop(0.45, '#7fb8d6'); sky.addColorStop(0.8, '#f6d9a8'); sky.addColorStop(1, '#fbe7bf');
-            x.fillStyle = sky; x.fillRect(0, 0, W, H);
-
-            var sg = x.createRadialGradient(360, hz - 70, 0, 360, hz - 70, 270);
-            sg.addColorStop(0, 'rgba(255,246,210,1)'); sg.addColorStop(0.12, 'rgba(255,232,175,0.95)');
-            sg.addColorStop(0.4, 'rgba(255,214,150,0.35)'); sg.addColorStop(1, 'rgba(255,214,150,0)');
-            x.fillStyle = sg; x.fillRect(0, 0, W, hz + 40);
-
-            [[90, 120, 110, 22], [300, 80, 130, 20], [430, 170, 90, 16], [170, 215, 120, 18]].forEach(function (o) {
-                x.fillStyle = 'rgba(255,255,255,0.5)'; x.beginPath(); x.ellipse(o[0], o[1], o[2], o[3], 0, 0, 6.283); x.fill();
-                x.fillStyle = 'rgba(255,255,255,0.32)'; x.beginPath(); x.ellipse(o[0] + 30, o[1] - 10, o[2] * 0.6, o[3] * 0.8, 0, 0, 6.283); x.fill();
-            });
-
-            function ridge(base, amp, freq, phase, color) {
-                x.fillStyle = color; x.beginPath(); x.moveTo(0, H);
-                for (var i = 0; i <= W; i += 8) {
-                    var y = base - amp * (Math.sin(i * freq + phase) * 0.55 + Math.sin(i * freq * 2.3 + phase * 1.7) * 0.3 + Math.sin(i * freq * 5.1 + phase) * 0.15);
-                    x.lineTo(i, y);
-                }
-                x.lineTo(W, H); x.closePath(); x.fill();
-            }
-            ridge(hz - 40, 70, 0.011, 1.2, '#9bbacb');
-            ridge(hz - 12, 55, 0.015, 3.1, '#789fa5');
-            ridge(hz + 10, 40, 0.02, 5.0, '#52846f');
-
-            var lake = x.createLinearGradient(0, hz + 14, 0, 620);
-            lake.addColorStop(0, '#b4dde4'); lake.addColorStop(1, '#2f7f93');
-            x.fillStyle = lake; x.fillRect(0, hz + 14, W, 620 - (hz + 14));
-            for (var k = 0; k < 16; k++) {
-                var ly = hz + 24 + k * 9, lw = 120 - k * 5;
-                x.fillStyle = 'rgba(255,244,205,' + (0.55 - k * 0.03) + ')';
-                x.fillRect(360 - lw / 2 + Math.sin(k * 1.7) * 14, ly, lw, 2);
-            }
-
-            ridge(650, 28, 0.02, 0.5, '#3a6e48');
-            ridge(690, 20, 0.027, 2.2, '#27502f');
-            function pine(cx, base, h, color) {
-                x.fillStyle = color;
-                for (var j = 0; j < 3; j++) {
-                    var top = base - h + j * h * 0.28, w = h * (0.28 + j * 0.13);
-                    x.beginPath(); x.moveTo(cx, top); x.lineTo(cx - w, top + h * 0.38); x.lineTo(cx + w, top + h * 0.38); x.closePath(); x.fill();
-                }
-            }
-            pine(60, 668, 120, '#1f4529'); pine(105, 676, 80, '#265233'); pine(450, 670, 105, '#1f4529'); pine(486, 678, 70, '#265233');
-            [[160, 668], [200, 676], [240, 664], [300, 680], [340, 670], [385, 678], [140, 686], [270, 690]].forEach(function (p, i) {
-                x.fillStyle = i % 2 ? '#fff6d6' : '#ffd36a';
-                x.beginPath(); x.arc(p[0], p[1], 2.4, 0, 6.283); x.fill();
-            });
-            return c;
-        })();
-
-        (function () {
-            var hs = document.querySelector('.hero-scene');
-            function paintScene() {
-                if (!hs) return;
-                hs.style.backgroundImage = 'url(' + landscapeCanvas.toDataURL('image/jpeg', 0.88) + ')';
-                hs.style.backgroundSize = 'cover';
-                hs.style.backgroundPosition = 'center';
-                hs.classList.add('painted');
-            }
-            paintScene();
-            var img = new Image();
-            img.onload = function () {
-                var cw = landscapeCanvas.width, ch = landscapeCanvas.height;
-                var sc = Math.max(cw / img.width, ch / img.height), w = img.width * sc, h = img.height * sc;
-                landscapeCanvas.getContext('2d').drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-                paintScene();
-                window.dispatchEvent(new Event('landscape'));
-            };
-            img.src = 'images/paysage.jpg';
-        })();
 
         /* ---------- Thème clair / sombre ---------- */
         var themeBtn = document.getElementById('themeToggle');
@@ -1084,303 +881,6 @@
                 new IntersectionObserver(function (es, ob) {
                     if (es[0].isIntersecting && !done) { done = true; ob.disconnect(); teaser(); }
                 }, { threshold: 0.6 }).observe(box);
-            }
-        })();
-
-        /* ---------- Fenêtre 3D interactive (Three.js) ---------- */
-        (function () {
-            var stage = document.getElementById('stage3d');
-            if (!stage) return;
-            var holder = stage.querySelector('.stage-canvas');
-            var ui = document.getElementById('stageUI');
-            var hint = document.getElementById('stageHint');
-
-            var conn = navigator.connection || {};
-            var weak = (navigator.deviceMemory && navigator.deviceMemory < 2) || conn.saveData === true;
-            var glOK = false;
-            try {
-                var tc = document.createElement('canvas');
-                glOK = !!(window.WebGLRenderingContext && (tc.getContext('webgl') || tc.getContext('experimental-webgl')));
-            } catch (e) {}
-            if (reduce || weak || !glOK) return;
-
-            function load() {
-                var s = document.createElement('script');
-                s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-                s.async = true;
-                s.onload = function () {
-                    try { build(); } catch (err) { if (window.console) console.warn('Fenêtre 3D indisponible', err); }
-                };
-                document.head.appendChild(s);
-            }
-            if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2500 }); else setTimeout(load, 900);
-
-            function build() {
-                var T = window.THREE;
-                if (!T) return;
-
-                var renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-                renderer.outputEncoding = T.sRGBEncoding;
-                renderer.setClearColor(0x000000, 0);
-                var cv = renderer.domElement;
-                cv.setAttribute('role', 'img');
-                cv.setAttribute('aria-label', 'Fenêtre en 3D : faites glisser pour la tourner, touchez pour l\'ouvrir');
-                cv.style.touchAction = 'pan-y';
-                holder.appendChild(cv);
-
-                var scene = new T.Scene();
-                var camera = new T.PerspectiveCamera(30, 0.8, 0.1, 100);
-                var root = new T.Group();
-                var win = new T.Group();
-                root.add(win);
-                scene.add(root);
-
-                function col(hex) { return new T.Color(hex).convertSRGBToLinear(); }
-
-                /* Reflets pour le verre et le métal */
-                var env = null;
-                try {
-                    var ec = document.createElement('canvas');
-                    ec.width = 512; ec.height = 256;
-                    var ex = ec.getContext('2d');
-                    var eg = ex.createLinearGradient(0, 0, 0, 256);
-                    eg.addColorStop(0, '#cfe6ee'); eg.addColorStop(0.5, '#f4efe3'); eg.addColorStop(1, '#b9a98a');
-                    ex.fillStyle = eg; ex.fillRect(0, 0, 512, 256);
-                    ex.fillStyle = 'rgba(255,255,255,0.95)';
-                    ex.fillRect(90, 40, 60, 70); ex.fillRect(330, 30, 90, 60); ex.fillRect(220, 150, 50, 40);
-                    var et = new T.CanvasTexture(ec);
-                    et.mapping = T.EquirectangularReflectionMapping;
-                    et.encoding = T.sRGBEncoding;
-                    var pm = new T.PMREMGenerator(renderer);
-                    pm.compileEquirectangularShader();
-                    env = pm.fromEquirectangular(et).texture;
-                    et.dispose(); pm.dispose();
-                } catch (e) { env = null; }
-
-                /* Matières */
-                var frameMat = new T.MeshStandardMaterial({ color: col('#EDEBE5'), roughness: 0.5, metalness: 0 });
-                var sealMat = new T.MeshStandardMaterial({ color: col('#23282b'), roughness: 0.8, metalness: 0 });
-                var sillMat = new T.MeshStandardMaterial({ color: col('#D9D2C2'), roughness: 0.85, metalness: 0 });
-                var metalMat = new T.MeshStandardMaterial({ color: col('#C9CCCF'), roughness: 0.3, metalness: 1, envMap: env, envMapIntensity: 1 });
-                var glassMat = new T.MeshPhysicalMaterial({
-                    color: col('#dff0f2'), roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.2,
-                    clearcoat: 1, clearcoatRoughness: 0.05, envMap: env, envMapIntensity: 1.4,
-                    side: T.DoubleSide, depthWrite: false
-                });
-
-                function streakTexture() {
-                    var c = document.createElement('canvas');
-                    c.width = 128; c.height = 256;
-                    var x = c.getContext('2d');
-                    var g = x.createLinearGradient(0, 0, 128, 256);
-                    g.addColorStop(0, 'rgba(255,255,255,0)');
-                    g.addColorStop(0.28, 'rgba(255,255,255,0)');
-                    g.addColorStop(0.38, 'rgba(255,255,255,0.55)');
-                    g.addColorStop(0.46, 'rgba(255,255,255,0)');
-                    g.addColorStop(0.55, 'rgba(255,255,255,0.28)');
-                    g.addColorStop(0.6, 'rgba(255,255,255,0)');
-                    g.addColorStop(1, 'rgba(255,255,255,0)');
-                    x.fillStyle = g; x.fillRect(0, 0, 128, 256);
-                    var t = new T.CanvasTexture(c);
-                    t.encoding = T.sRGBEncoding;
-                    return t;
-                }
-                var streakMat = new T.MeshBasicMaterial({ map: streakTexture(), transparent: true, opacity: 0.75, depthWrite: false });
-
-                /* Paysage visible à travers la vitre */
-                function landscapeTexture() {
-                    var t = new T.CanvasTexture(landscapeCanvas);
-                    t.encoding = T.sRGBEncoding;
-                    t.anisotropy = 4;
-                    window.addEventListener('landscape', function () { t.needsUpdate = true; });
-                    return t;
-                }
-
-                /* Cadre rectangulaire composé de 4 barres */
-                function bars(w, h, t, d, mat) {
-                    var g = new T.Group();
-                    var top = new T.Mesh(new T.BoxGeometry(w, t, d), mat); top.position.y = h / 2 - t / 2;
-                    var bot = new T.Mesh(new T.BoxGeometry(w, t, d), mat); bot.position.y = -h / 2 + t / 2;
-                    var l = new T.Mesh(new T.BoxGeometry(t, h - 2 * t, d), mat); l.position.x = -w / 2 + t / 2;
-                    var r = new T.Mesh(new T.BoxGeometry(t, h - 2 * t, d), mat); r.position.x = w / 2 - t / 2;
-                    g.add(top); g.add(bot); g.add(l); g.add(r);
-                    return g;
-                }
-
-                var Wo = 3.0, Ho = 4.2;
-
-                var outer = bars(Wo + 0.48, Ho + 0.48, 0.24, 0.5, frameMat);
-                win.add(outer);
-
-                var back = new T.Mesh(new T.PlaneGeometry(Wo + 0.1, Ho + 0.1), new T.MeshBasicMaterial({ map: landscapeTexture() }));
-                back.position.z = -0.2;
-                win.add(back);
-
-                var sill = new T.Mesh(new T.BoxGeometry(Wo + 1.0, 0.16, 0.8), sillMat);
-                sill.position.set(0, -(Ho / 2 + 0.24 + 0.08), 0.15);
-                win.add(sill);
-
-                function makeSash(w, h) {
-                    var g = new T.Group();
-                    g.add(bars(w, h, 0.16, 0.3, frameMat));
-                    g.add(bars(w - 0.28, h - 0.28, 0.035, 0.14, sealMat));
-                    var gw = w - 0.32, gh = h - 0.32;
-                    var glass = new T.Mesh(new T.PlaneGeometry(gw, gh), glassMat);
-                    g.add(glass);
-                    var streak = new T.Mesh(new T.PlaneGeometry(gw, gh), streakMat);
-                    streak.position.z = 0.015;
-                    g.add(streak);
-                    return g;
-                }
-
-                var sw = Wo / 2 - 0.01, sh = Ho - 0.02;
-                var pivotL = new T.Group(); pivotL.position.set(-Wo / 2, 0, 0);
-                var sashL = makeSash(sw, sh); sashL.position.x = sw / 2; pivotL.add(sashL);
-                var pivotR = new T.Group(); pivotR.position.set(Wo / 2, 0, 0);
-                var sashR = makeSash(sw, sh); sashR.position.x = -sw / 2; pivotR.add(sashR);
-                win.add(pivotL); win.add(pivotR);
-
-                /* Poignée */
-                var plate = new T.Mesh(new T.BoxGeometry(0.1, 0.34, 0.04), metalMat);
-                plate.position.set(-sw / 2 + 0.1, 0, 0.17);
-                sashR.add(plate);
-                var lever = new T.Mesh(new T.BoxGeometry(0.05, 0.3, 0.06), metalMat);
-                lever.position.set(-sw / 2 + 0.1, -0.14, 0.22);
-                sashR.add(lever);
-
-                /* Charnières */
-                [-1.2, 1.2].forEach(function (y) {
-                    [-Wo / 2, Wo / 2].forEach(function (x) {
-                        var hg = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.3, 14), metalMat);
-                        hg.position.set(x, y, 0.17);
-                        win.add(hg);
-                    });
-                });
-
-                /* Lumières */
-                scene.add(new T.AmbientLight(0xffffff, 0.2));
-                var key = new T.DirectionalLight(0xfff1dd, 0.85); key.position.set(4, 6, 7); scene.add(key);
-                var rim = new T.DirectionalLight(0xa9d8ff, 0.35); rim.position.set(-5, 2, -4); scene.add(rim);
-
-                /* Finitions */
-                var FIN = {
-                    blanc: { n: 'Blanc', c: '#EDEBE5', r: 0.5 },
-                    anthracite: { n: 'Anthracite', c: '#3A3F43', r: 0.38 },
-                    chene: { n: 'Chêne doré', c: '#B9814E', r: 0.62 },
-                    sauge: { n: 'Vert sauge', c: '#3F5D4E', r: 0.5 }
-                };
-                var current = 'blanc';
-                var finishName = document.getElementById('finishName');
-                var swatches = Array.prototype.slice.call(stage.querySelectorAll('.sw'));
-                function setFinish(k) {
-                    var f = FIN[k]; if (!f) return;
-                    current = k;
-                    frameMat.color.copy(col(f.c));
-                    frameMat.roughness = f.r;
-                    finishName.textContent = f.n;
-                    swatches.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-finish') === k ? 'true' : 'false'); });
-                }
-                swatches.forEach(function (b) { b.addEventListener('click', function () { setFinish(b.getAttribute('data-finish')); }); });
-
-                /* Ouvrir / fermer */
-                var openNow = 0, openTarget = 0, userToggled = false;
-                var toggleBtn = document.getElementById('toggleSash');
-                function syncLabel() { toggleBtn.querySelector('span').textContent = openTarget ? 'Fermer la fenêtre' : 'Ouvrir la fenêtre'; }
-                function toggle() { userToggled = true; openTarget = openTarget ? 0 : 1; syncLabel(); }
-                toggleBtn.addEventListener('click', toggle);
-                setTimeout(function () { if (!userToggled) { openTarget = 1; syncLabel(); } }, 900);
-
-                /* Demande de devis avec la finition */
-                document.getElementById('finishQuote').addEventListener('click', function () {
-                    var f = FIN[current];
-                    var subject = 'Demande de devis — fenêtre finition ' + f.n;
-                    var body = 'Bonjour,\n\nJe souhaite un devis pour une fenêtre, finition ' + f.n + '.\n\nMon projet :\n';
-                    var link = document.getElementById('mailLink');
-                    if (link) link.href = 'mailto:ecofenetre45@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-                    var note = document.getElementById('finishNote');
-                    if (note) { note.querySelector('strong').textContent = f.n; note.hidden = false; }
-                    activateTab('contact');
-                });
-
-                /* Taille et cadrage */
-                function resize() {
-                    var w = holder.clientWidth, h = holder.clientHeight;
-                    if (!w || !h) return;
-                    renderer.setSize(w, h, false);
-                    camera.aspect = w / h;
-                    var tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
-                    var need = Math.max(5.8 / (2 * tan), 4.8 / (2 * tan * camera.aspect));
-                    camera.position.set(0, 0, need);
-                    camera.lookAt(0, 0, 0);
-                    camera.updateProjectionMatrix();
-                }
-                if ('ResizeObserver' in window) new ResizeObserver(resize).observe(holder); else window.addEventListener('resize', resize);
-                resize();
-
-                /* Interaction : glisser pour tourner, toucher pour ouvrir */
-                var rotY = -0.5, rotX = 0.08, tgtY = 0.35, tgtX = 0.06;
-                var drag = false, moved = false, sx = 0, sRot = 0, t0 = 0, lastTouch = 0;
-                function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-                cv.addEventListener('pointerdown', function (e) {
-                    drag = true; moved = false; sx = e.clientX; sRot = tgtY; t0 = performance.now(); lastTouch = t0;
-                    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
-                });
-                cv.addEventListener('pointermove', function (e) {
-                    lastTouch = performance.now();
-                    if (drag) {
-                        var dx = e.clientX - sx;
-                        if (Math.abs(dx) > 6) moved = true;
-                        tgtY = clamp(sRot + dx * 0.012, -0.9, 0.9);
-                    } else if (e.pointerType === 'mouse') {
-                        var r = cv.getBoundingClientRect();
-                        tgtY = ((e.clientX - r.left) / r.width - 0.5) * 1.1;
-                        tgtX = 0.06 + ((e.clientY - r.top) / r.height - 0.5) * 0.3;
-                    }
-                });
-                cv.addEventListener('pointerup', function () {
-                    if (!drag) return;
-                    drag = false; lastTouch = performance.now();
-                    if (!moved && performance.now() - t0 < 400) toggle();
-                });
-                cv.addEventListener('pointercancel', function () { drag = false; });
-
-                /* Boucle d'animation */
-                var raf = 0, inView = true;
-                function frame() {
-                    raf = requestAnimationFrame(frame);
-                    var t = performance.now() / 1000;
-                    if (!drag && performance.now() - lastTouch > 2500) {
-                        tgtY = Math.sin(t * 0.55) * 0.45;
-                        tgtX = 0.06 + Math.sin(t * 0.4) * 0.03;
-                    }
-                    rotY += (tgtY - rotY) * 0.08;
-                    rotX += (tgtX - rotX) * 0.08;
-                    root.rotation.y = rotY;
-                    root.rotation.x = rotX;
-                    openNow += (openTarget - openNow) * 0.06;
-                    var a = openNow * 1.2;
-                    pivotL.rotation.y = -a;
-                    pivotR.rotation.y = a;
-                    win.position.y = Math.sin(t * 0.9) * 0.05;
-                    renderer.render(scene, camera);
-                }
-                function sync() {
-                    var run = inView && !document.hidden;
-                    if (run && !raf) raf = requestAnimationFrame(frame);
-                    else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
-                }
-                if ('IntersectionObserver' in window) {
-                    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.05 }).observe(stage);
-                }
-                document.addEventListener('visibilitychange', sync);
-
-                renderer.render(scene, camera);
-                stage.classList.add('has-3d');
-                ui.hidden = false;
-                hint.hidden = false;
-                syncLabel();
-                sync();
             }
         })();
     </script>
