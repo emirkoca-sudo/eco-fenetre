@@ -70,7 +70,7 @@
         a { color: inherit; }
         .text-muted-soft { color: var(--ink-soft); }
         .section-divider { border: none; border-top: 1px solid var(--line); margin: 0; }
-        .container-narrow { max-width: 700px; }
+        .container-narrow { max-width: 740px; }
 
         .cross-mark { position: relative; width: 22px; height: 22px; flex-shrink: 0; }
         .cross-mark::before, .cross-mark::after { content: ""; position: absolute; background: var(--oak); }
@@ -243,6 +243,17 @@
         .hero-zone { display: flex; align-items: center; gap: 10px; margin-top: 24px; font-size: 0.9rem; color: var(--ink-soft); }
         .hero-zone i { color: var(--oak); }
 
+        /* Badges de réassurance rapides sous le hero */
+        .trust-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+        .trust-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.8rem; font-weight: 600; color: var(--ink);
+            background: var(--paper-soft); border: 1px solid var(--line);
+            padding: 6px 12px; border-radius: 30px;
+        }
+        .trust-pill i { color: var(--sauge); }
+        [data-bs-theme="dark"] .trust-pill i { color: var(--vivid-a); }
+
         /* Scène 3D de la fenêtre */
         .hero-window-wrap { margin-top: 8px; }
         .stage-box {
@@ -376,6 +387,24 @@
         .cmp-captions strong { display: block; color: var(--ink); font-size: 0.95rem; }
         .cmp-captions div:last-child { text-align: right; }
 
+        /* ============ GARANTIES & AIDES RGE ============ */
+        .guarantees-grid { margin-top: 44px; }
+        .guarantee-card {
+            border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+            background: var(--paper); height: 100%;
+            transition: border-color .25s ease, transform .25s ease;
+        }
+        .guarantee-card:hover { border-color: var(--oak); transform: translateY(-2px); }
+        .guarantee-icon {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: var(--paper-soft); color: var(--sauge);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; margin-bottom: 14px;
+        }
+        [data-bs-theme="dark"] .guarantee-icon { color: var(--vivid-a); }
+        .guarantee-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+        .guarantee-card p { font-size: 0.88rem; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+
         /* ============ VIDEO ============ */
         .video-block { margin-top: 44px; text-align: center; }
         .video-block h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 8px; }
@@ -384,10 +413,10 @@
         .video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         /* ============ AVIS GOOGLE ============ */
+        .review-section { margin-top: 44px; }
         .review-strip {
             display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
             padding: 24px 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper);
-            margin-top: 28px;
         }
         .review-stars i { color: var(--oak); font-size: 0.9rem; }
         .btn-review {
@@ -398,11 +427,101 @@
         .btn-review:hover { background: var(--sauge); border-color: var(--sauge); color: var(--paper); }
         .btn-review:active { transform: scale(0.95); }
 
+        .testimonial-card {
+            border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+            background: var(--paper); height: 100%;
+        }
+        .testimonial-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.55; margin-bottom: 12px; }
+        .testimonial-author { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+
+
+        /* ============ GALERIE CHANTIERS AVANT / APRES ============ */
+        .chantier-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+        .chantier-filter-btn {
+            border: 1.5px solid var(--line); background: var(--paper); color: var(--ink);
+            border-radius: 30px; padding: 7px 16px; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all .2s ease;
+        }
+        .chantier-filter-btn:hover { border-color: var(--oak); }
+        .chantier-filter-btn.active {
+            background: var(--vivid-gradient); border-color: transparent; color: #05261c;
+            box-shadow: 0 8px 16px -6px rgba(22, 196, 127, 0.45);
+        }
+        .chantier-card {
+            border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+            background: var(--paper); box-shadow: var(--shadow); height: 100%;
+            display: flex; flex-direction: column;
+            transition: transform .25s ease, border-color .25s ease;
+        }
+        .chantier-card:hover { transform: translateY(-4px); border-color: var(--oak); }
+        .chantier-img-wrap {
+            position: relative; aspect-ratio: 1/1; overflow: hidden; background: var(--paper-soft);
+            cursor: zoom-in;
+        }
+        .chantier-img-wrap img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform .4s ease;
+        }
+        .chantier-card:hover .chantier-img-wrap img { transform: scale(1.03); }
+        .chantier-badge {
+            position: absolute; top: 12px; left: 12px;
+            background: rgba(27, 36, 32, 0.86); color: #fff;
+            font-size: 0.74rem; font-weight: 700; padding: 5px 12px; border-radius: 30px;
+            backdrop-filter: blur(6px);
+        }
+        .chantier-zoom-hint {
+            position: absolute; bottom: 12px; right: 12px;
+            width: 34px; height: 34px; border-radius: 50%;
+            background: rgba(247, 243, 236, 0.9); color: #1B2420;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .chantier-body {
+            padding: 20px 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .chantier-body h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: 8px; }
+        .chantier-body p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.55; margin-bottom: 16px; }
+        .chantier-cta {
+            width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: 8px;
+        }
+
+        /* Lightbox agrandissement photo */
+        .eco-lightbox {
+            position: fixed; inset: 0; z-index: 2000;
+            background: rgba(11, 14, 11, 0.9); backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .eco-lightbox[hidden] { display: none !important; }
+        .eco-lightbox img {
+            max-width: 94vw; max-height: 88vh; border-radius: 14px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+        }
+        .eco-lightbox-close {
+            position: absolute; top: 18px; right: 20px;
+            width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.12); color: #fff; font-size: 1.2rem;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+
+        /* Cartes avis Google */
+        .testimonial-header {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+        }
+        .testimonial-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: var(--vivid-gradient); color: #05261c;
+            font-weight: 700; font-size: 0.85rem;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .google-verified-tag {
+            font-size: 0.74rem; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 4px;
+        }
+
         /* ============ SECTIONS GENERIQUES ============ */
         .panel-section { padding: 44px 0 60px; }
         .panel-heading { margin-bottom: 34px; }
         .panel-heading h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom: 10px; }
-        .panel-heading p { color: var(--ink-soft); max-width: 46ch; margin: 0; }
+        .panel-heading p { color: var(--ink-soft); max-width: 48ch; margin: 0; }
 
         /* ============ SERVICES (cartes en relief) ============ */
         .svc { position: relative; }
@@ -475,22 +594,63 @@
         .partner-tile:hover { filter: none; opacity: 1; border-color: var(--oak); transform: translateY(-3px); }
         .partner-logo { max-height: 40px; max-width: 85%; object-fit: contain; }
 
-        /* ============ CONTACT ============ */
+        /* ============ CONTACT & FORMULAIRE DEVIS ============ */
         .contact-banner {
             background: var(--vivid-gradient); color: #05261c; border-radius: 18px;
-            padding: 26px 28px; margin-bottom: 28px; display: flex; align-items: center; gap: 16px;
+            padding: 26px 28px; margin-bottom: 24px; display: flex; align-items: center; gap: 16px;
             box-shadow: 0 18px 34px -18px rgba(22,196,127,0.7), inset 0 1.5px 0 rgba(255,255,255,0.45);
         }
         .contact-banner i { font-size: 1.6rem; }
         .contact-banner h3 { margin: 0 0 2px; font-size: 1.15rem; font-weight: 700; }
         .contact-banner p { margin: 0; font-size: 0.88rem; opacity: 0.85; }
+
         .finish-note {
-            border: 1.5px solid var(--sauge); border-radius: 14px; padding: 14px 18px; margin: -10px 0 20px;
+            border: 1.5px solid var(--sauge); border-radius: 14px; padding: 14px 18px; margin: 0 0 20px;
             font-size: 0.92rem; background: var(--paper-soft);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .finish-note[hidden] { display: none !important; }
+        .btn-clear-finish {
+            background: none; border: none; color: var(--ink-soft); font-size: 0.85rem;
+            padding: 4px 8px; border-radius: 8px; cursor: pointer;
+        }
+        .btn-clear-finish:hover { color: var(--ink); background: rgba(0,0,0,0.06); }
+
+        .quote-form-card {
+            border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+            background: var(--paper); box-shadow: var(--shadow); margin-bottom: 24px;
+        }
+        .form-label-eco { font-size: 0.86rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+        .form-control-eco, .form-select-eco {
+            background: var(--paper-soft); border: 1px solid var(--line); color: var(--ink);
+            border-radius: 12px; padding: 11px 14px; font-size: 0.94rem; width: 100%;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        .form-control-eco:focus, .form-select-eco:focus {
+            border-color: var(--sauge); outline: none; box-shadow: 0 0 0 3px rgba(63, 93, 78, 0.16);
         }
 
+        .project-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .project-chip {
+            border: 1.5px solid var(--line); background: var(--paper-soft); color: var(--ink);
+            border-radius: 30px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all .2s ease; user-select: none;
+        }
+        .project-chip.selected {
+            background: var(--sauge); border-color: var(--sauge); color: #fff;
+        }
+        [data-bs-theme="dark"] .project-chip.selected {
+            background: var(--vivid-a); border-color: var(--vivid-a); color: #05261c;
+        }
+
+        .form-feedback {
+            border-radius: 12px; padding: 14px 16px; font-size: 0.9rem; margin-top: 16px;
+            background: rgba(22, 196, 127, 0.14); border: 1px solid var(--vivid-a); color: var(--ink);
+        }
+        .form-feedback[hidden] { display: none !important; }
+
         .contact-line {
-            border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 12px;
+            border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 12px;
             text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 16px;
             transition: border-color 0.2s ease, background 0.2s ease, transform .2s ease;
         }
@@ -550,18 +710,18 @@
 
     <nav class="navbar navbar-expand-lg navbar-premium sticky-top">
         <div class="container">
-            <a class="navbar-brand fs-4 d-flex align-items-center" href="#">
+            <a class="navbar-brand fs-4 d-flex align-items-center" href="#" onclick="activateTab('accueil'); return false;">
                 <img src="images/a.jpeg" alt="Logo Eco Fenêtre" class="nav-logo">
-                <span class="brand-oak">Eco</span> Fenêtre
+                <span class="brand-oak">Eco</span>&nbsp;Fenêtre
             </a>
             <div class="ms-auto d-flex align-items-center gap-2">
                 <button class="btn-primary-eco d-none d-lg-inline-flex py-2 px-3" style="font-size:0.88rem;" onclick="activateTab('contact')">Devis gratuit</button>
-                <button id="themeToggle" class="btn-theme" title="Basculer le thème">🌙</button>
+                <button id="themeToggle" class="btn-theme" title="Basculer le thème" aria-label="Basculer le thème clair ou sombre">🌙</button>
             </div>
         </div>
     </nav>
 
-    <nav class="tab-bar" id="tabBar">
+    <nav class="tab-bar" id="tabBar" aria-label="Navigation principale">
         <button class="tab-btn active" data-tab="accueil" onclick="activateTab('accueil')">
             <span class="tab-icon-wrap"><i class="fa-solid fa-house"></i></span>
             <span class="tab-label">Accueil</span>
@@ -576,7 +736,7 @@
         </button>
         <button class="tab-btn" data-tab="partenaires" onclick="activateTab('partenaires')">
             <span class="tab-icon-wrap"><i class="fa-solid fa-handshake"></i></span>
-            <span class="tab-label">Partenaires</span>
+            <span class="tab-label">Réalisations</span>
         </button>
         <button class="tab-btn" data-tab="contact" onclick="activateTab('contact')">
             <span class="tab-icon-wrap"><i class="fa-solid fa-phone"></i></span>
@@ -601,7 +761,12 @@
                                 <button class="btn-primary-eco" onclick="activateTab('contact')">Demander mon devis gratuit</button>
                                 <a href="tel:0987568180" class="btn-outline-eco"><i class="fa-solid fa-phone me-2"></i>09 87 56 81 80</a>
                             </div>
-                            <div class="hero-zone"><i class="fa-solid fa-location-dot"></i>Intervention à Nemours et dans tout le Sud Seine-et-Marne</div>
+                            <div class="trust-pills">
+                                <span class="trust-pill"><i class="fa-solid fa-shield-halved"></i>Garantie décennale</span>
+                                <span class="trust-pill"><i class="fa-solid fa-leaf"></i>Éligible aides RGE</span>
+                                <span class="trust-pill"><i class="fa-solid fa-user-check"></i>Zéro sous-traitance</span>
+                            </div>
+                            <div class="hero-zone"><i class="fa-solid fa-location-dot"></i>Intervention à Nemours, Fontainebleau, Montereau et dans tout le Sud 77</div>
                         </div>
                         <div class="col-lg-6">
                             <div class="hero-window-wrap" id="stage3d">
@@ -669,6 +834,33 @@
                         </div>
                     </div>
 
+                    <!-- GARANTIES & ENGAGEMENTS -->
+                    <div class="guarantees-grid">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="guarantee-card">
+                                    <div class="guarantee-icon"><i class="fa-solid fa-file-shield"></i></div>
+                                    <h3>Garantie décennale & RC Pro</h3>
+                                    <p>Toutes nos poses sont couvertes par notre assurance décennale pour votre tranquillité sur le long terme.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="guarantee-card">
+                                    <div class="guarantee-icon"><i class="fa-solid fa-hand-holding-euro"></i></div>
+                                    <h3>Aides à la rénovation (RGE)</h3>
+                                    <p>Notre qualification RGE vous ouvre droit aux aides en vigueur (MaPrimeRénov', TVA réduite à 5,5 %, éco-PTZ).</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="guarantee-card">
+                                    <div class="guarantee-icon"><i class="fa-solid fa-broom"></i></div>
+                                    <h3>Chantier propre et soigné</h3>
+                                    <p>Protection de vos sols et meubles pendant l'intervention, évacuation des anciennes menuiseries et nettoyage complet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="compare">
                         <h2 class="display-font">Sentez la différence</h2>
                         <p>Faites glisser pour comparer une ancienne fenêtre et une pose Eco Fenêtre.</p>
@@ -714,15 +906,72 @@
                         </div>
                     </div>
 
-                    <div class="review-strip">
-                        <div class="d-flex align-items-center gap-3">
-                            <i class="fa-brands fa-google fs-3" style="color: var(--oak);"></i>
-                            <div>
-                                <div class="review-stars mb-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                                <p class="mb-0 fw-semibold">Recommandé par nos clients à Nemours</p>
+                    <div class="review-section">
+                        <div class="review-strip mb-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="fa-brands fa-google fs-2" style="color: var(--oak);"></i>
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <span class="fw-bold fs-5">4,6 / 5</span>
+                                        <span class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                                        <span class="small text-muted-soft">(27 avis Google)</span>
+                                    </div>
+                                    <p class="mb-0 fw-semibold">Recommandé par nos clients à Nemours et dans le Sud 77</p>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn-review" onclick="activateTab('partenaires')"><i class="fa-solid fa-images"></i> Voir nos chantiers</button>
+                                <a href="https://search.google.com/local/writereview?placeid=ChIJ3zEkGBWJ5UcRkuM4SDiXRYM" target="_blank" rel="noopener" class="btn-review"><i class="fa-solid fa-pen-to-square"></i> Laisser un avis</a>
                             </div>
                         </div>
-                        <a href="https://search.google.com/local/writereview?placeid=ChIJ3zEkGBWJ5UcRkuM4SDiXRYM" target="_blank" class="btn-review"><i class="fa-solid fa-pen-to-square"></i> Laisser un avis</a>
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <article class="testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="testimonial-avatar">FP</span>
+                                            <div>
+                                                <div class="testimonial-author">Fabienne Plieu-sevin</div>
+                                                <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            </div>
+                                        </div>
+                                        <span class="google-verified-tag"><i class="fa-brands fa-google"></i> Avis Google</span>
+                                    </div>
+                                    <p class="mb-0">« Nous avons confié la pose de fenêtres double vitrage de notre maison à ECO FENÊTRE. Nous avons été très satisfaits du travail effectué et de la propreté du chantier à la fin des interventions. Les délais ont été respectés. Le professionnalisme et la gentillesse de l'équipe ont complété la confiance que nous accordons à cette entreprise. »</p>
+                                </article>
+                            </div>
+                            <div class="col-md-4">
+                                <article class="testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="testimonial-avatar">FG</span>
+                                            <div>
+                                                <div class="testimonial-author">Fabienne Gustin</div>
+                                                <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            </div>
+                                        </div>
+                                        <span class="google-verified-tag"><i class="fa-brands fa-google"></i> Avis Google</span>
+                                    </div>
+                                    <p class="mb-0">« Entreprise très sérieuse qui respecte les délais et avant tout qui fait un travail soigné et méticuleux, 3 chantiers réalisés avec eux sans aucun soucis, que du bonheur et le rapport qualité prix des matériaux est vraiment appréciable, je recommande les yeux fermés. »</p>
+                                </article>
+                            </div>
+                            <div class="col-md-4">
+                                <article class="testimonial-card">
+                                    <div class="testimonial-header">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="testimonial-avatar">HP</span>
+                                            <div>
+                                                <div class="testimonial-author">Henry Proudhon</div>
+                                                <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                            </div>
+                                        </div>
+                                        <span class="google-verified-tag"><i class="fa-brands fa-google"></i> Avis Google</span>
+                                    </div>
+                                    <p class="mb-0">« Une entreprise comme on les aime ! Professionnels du devis jusqu’à la pose, artisans courtois et un travail impeccable. Je recommande sans réserve. »</p>
+                                </article>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -740,28 +989,28 @@
                         <div class="svc reveal"><article class="svc-card">
                             <span class="svc-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="28" height="34" rx="2"/><path d="M24 6v34M10 23h28"/><path d="M6 43h36"/></svg></span>
                             <h3>Fenêtres</h3>
-                            <p>PVC, aluminium ou mixte bois-alu, à isolation thermique et phonique renforcée, sur mesure pour chaque ouverture.</p>
+                            <p>PVC, aluminium ou mixte bois-alu, double ou triple vitrage à isolation thermique et phonique renforcée, sur mesure en rénovation ou pose neuve.</p>
                         </article></div>
                     </div>
                     <div class="col-md-6">
                         <div class="svc reveal" style="transition-delay:.08s"><article class="svc-card">
                             <span class="svc-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="2"/><path d="M8 14h32M8 22h32M8 30h32M8 38h32"/></svg></span>
                             <h3>Volets</h3>
-                            <p>Volets battants, roulants ou coulissants, motorisés ou manuels, assortis à l'esthétique de votre façade.</p>
+                            <p>Volets battants, roulants ou coulissants, motorisés (filaire, radio ou solaire) ou manuels, assortis à l'esthétique de votre façade.</p>
                         </article></div>
                     </div>
                     <div class="col-md-6">
                         <div class="svc reveal" style="transition-delay:.08s"><article class="svc-card">
                             <span class="svc-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="5" width="22" height="38" rx="2"/><rect x="18" y="10" width="12" height="11" rx="1"/><rect x="18" y="26" width="12" height="11" rx="1"/><circle cx="31" cy="23.5" r="1.4" fill="currentColor"/></svg></span>
                             <h3>Portes</h3>
-                            <p>Portes d'entrée sécurisées et portes de garage, alliant isolation, robustesse et finitions soignées.</p>
+                            <p>Portes d'entrée haute sécurité (serrure multipoints) et portes de garage sectionnelles ou enroulables, alliant isolation et finitions soignées.</p>
                         </article></div>
                     </div>
                     <div class="col-md-6">
                         <div class="svc reveal" style="transition-delay:.16s"><article class="svc-card">
                             <span class="svc-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="2"/><path d="M24 9v30"/><path d="M10 24h8M30 24h8"/><path d="M14 20l-4 4 4 4M34 20l4 4-4 4"/></svg></span>
                             <h3>Baies vitrées</h3>
-                            <p>Baies coulissantes ou galandage pour faire entrer la lumière et agrandir visuellement vos pièces à vivre.</p>
+                            <p>Baies coulissantes aluminium ou à galandage à rupture de pont thermique pour faire entrer un maximum de lumière dans vos pièces à vivre.</p>
                         </article></div>
                     </div>
                 </div>
@@ -784,19 +1033,19 @@
                     <div class="col-lg-8">
                         <div class="process-step reveal">
                             <div class="process-num">01</div>
-                            <div><h3>Prise de contact & devis gratuit</h3><p>Vous nous décrivez votre projet, nous vous répondons sous 24h avec un premier chiffrage, en toute transparence.</p></div>
+                            <div><h3>Prise de contact & devis gratuit</h3><p>Vous nous décrivez votre projet, nous vous répondons sous 24h avec un premier chiffrage clair, en toute transparence.</p></div>
                         </div>
                         <div class="process-step reveal">
                             <div class="process-num">02</div>
-                            <div><h3>Prise de mesures à domicile</h3><p>Un rendez-vous chez vous pour mesurer précisément chaque ouverture, vous conseiller et affiner le devis.</p></div>
+                            <div><h3>Prise de mesures à domicile</h3><p>Un rendez-vous chez vous pour mesurer précisément chaque ouverture, vérifier les contraintes techniques et vous conseiller.</p></div>
                         </div>
                         <div class="process-step reveal">
                             <div class="process-num">03</div>
-                            <div><h3>Fabrication sur mesure</h3><p>Vos menuiseries sont fabriquées en France selon les mesures prises chez vous.</p></div>
+                            <div><h3>Fabrication sur mesure en France</h3><p>Vos menuiseries sont fabriquées à la commande auprès de nos usines partenaires françaises selon les cotes exactes relevées chez vous.</p></div>
                         </div>
                         <div class="process-step reveal">
                             <div class="process-num">04</div>
-                            <div><h3>Pose & suivi</h3><p>Installation par notre propre équipe certifiée RGE. Un chantier laissé impeccable, et un suivi direct après la pose.</p></div>
+                            <div><h3>Pose RGE & suivi</h3><p>Installation par notre propre équipe certifiée RGE, couverte par la garantie décennale. Un chantier laissé impeccable et un suivi direct après la pose.</p></div>
                         </div>
                     </div>
                 </div>
@@ -807,46 +1056,117 @@
         <section class="tab-panel" id="panel-partenaires">
             <div class="container panel-section">
                 <div class="panel-heading">
-                    <h2 class="display-font">Chantiers & partenaires</h2>
-                    <p>Nos réalisations récentes et les fabricants qui nous font confiance.</p>
+                    <h2 class="display-font">Nos chantiers avant / après</h2>
+                    <p>Découvrez nos dernières poses réalisées chez nos clients autour de Nemours et dans le Sud Seine-et-Marne.</p>
+                </div>
+
+                <div class="chantier-filters" role="group" aria-label="Filtrer les réalisations">
+                    <button type="button" class="chantier-filter-btn active" data-filter="all">Tous les chantiers (3)</button>
+                    <button type="button" class="chantier-filter-btn" data-filter="baie">Baies vitrées</button>
+                    <button type="button" class="chantier-filter-btn" data-filter="fenetre">Fenêtres &amp; Volets</button>
+                    <button type="button" class="chantier-filter-btn" data-filter="store">Stores &amp; Extérieur</button>
+                </div>
+
+                <div class="row g-4 mb-5" id="chantiersGrid">
+                    <div class="col-md-4 chantier-item" data-cat="baie">
+                        <article class="chantier-card">
+                            <div class="chantier-img-wrap" onclick="openLightbox('images/chantier-baie-vitree.jpeg', 'Pose d\'une baie vitrée sur mesure avec fixes latéraux')">
+                                <img src="images/chantier-baie-vitree.jpeg" alt="Avant / Après pose d'une baie vitrée sur mesure par Eco Fenêtre" loading="lazy">
+                                <span class="chantier-badge">Avant / Après</span>
+                                <span class="chantier-zoom-hint" title="Agrandir la photo"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                            </div>
+                            <div class="chantier-body">
+                                <div>
+                                    <h3>Baie vitrée &amp; châssis fixes sur mesure</h3>
+                                    <p>Transformation d'une ouverture maçonnée en ensemble vitré lumineux à double vitrage isolant et finitions soignées.</p>
+                                </div>
+                                <button type="button" class="btn-outline-eco btn-sm-eco chantier-cta" onclick="requestSimilarProject('Baie vitrée', 'Projet similaire au chantier baie vitrée avec châssis fixes')">
+                                    <i class="fa-solid fa-file-invoice"></i> Devis projet similaire
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4 chantier-item" data-cat="fenetre">
+                        <article class="chantier-card">
+                            <div class="chantier-img-wrap" onclick="openLightbox('images/chantier-fenetre-volets.jpeg', 'Remplacement fenêtre double vitrage, volet roulant et volets battants blancs')">
+                                <img src="images/chantier-fenetre-volets.jpeg" alt="Avant / Après remplacement fenêtre double vitrage et volets battants par Eco Fenêtre" loading="lazy">
+                                <span class="chantier-badge">Avant / Après</span>
+                                <span class="chantier-zoom-hint" title="Agrandir la photo"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                            </div>
+                            <div class="chantier-body">
+                                <div>
+                                    <h3>Fenêtre double vitrage &amp; volets battants</h3>
+                                    <p>Dépose d'anciennes menuiseries et pose d'une fenêtre PVC haute isolation avec volet roulant intégré et volets battants blancs.</p>
+                                </div>
+                                <button type="button" class="btn-outline-eco btn-sm-eco chantier-cta" onclick="requestSimilarProject('Fenêtres', 'Projet similaire au chantier fenêtre double vitrage + volets')">
+                                    <i class="fa-solid fa-file-invoice"></i> Devis projet similaire
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4 chantier-item" data-cat="store">
+                        <article class="chantier-card">
+                            <div class="chantier-img-wrap" onclick="openLightbox('images/chantier-store-banne.jpeg', 'Installation d\'un store banne coffre intégral sur terrasse')">
+                                <img src="images/chantier-store-banne.jpeg" alt="Avant / Après pose d'un store banne sur terrasse par Eco Fenêtre" loading="lazy">
+                                <span class="chantier-badge">Avant / Après</span>
+                                <span class="chantier-zoom-hint" title="Agrandir la photo"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                            </div>
+                            <div class="chantier-body">
+                                <div>
+                                    <h3>Store banne de terrasse sur mesure</h3>
+                                    <p>Pose complète d'un store banne grande largeur pour protéger la terrasse et rafraîchir les pièces de vie en été.</p>
+                                </div>
+                                <button type="button" class="btn-outline-eco btn-sm-eco chantier-cta" onclick="requestSimilarProject('Volets', 'Projet similaire au chantier store banne de terrasse')">
+                                    <i class="fa-solid fa-file-invoice"></i> Devis projet similaire
+                                </button>
+                            </div>
+                        </article>
+                    </div>
                 </div>
 
                 <div class="row g-4 mb-5">
                     <div class="col-md-4">
-                        <a href="https://www.instagram.com/eco_fenetre77/" target="_blank" class="social-card">
+                        <a href="https://www.instagram.com/eco_fenetre77/" target="_blank" rel="noopener" class="social-card">
                             <i class="fa-brands fa-instagram icon-social"></i>
                             <h3>@eco_fenetre77</h3>
                             <p>Suivez nos poses de fenêtres, volets et baies vitrées au fil des chantiers.</p>
                         </a>
                     </div>
                     <div class="col-md-4">
-                        <a href="https://www.facebook.com/profile.php?id=61590078922037" target="_blank" class="social-card">
+                        <a href="https://www.facebook.com/profile.php?id=61590078922037" target="_blank" rel="noopener" class="social-card">
                             <i class="fa-brands fa-facebook icon-social"></i>
                             <h3>Eco Fenêtre sur Facebook</h3>
                             <p>Retours de chantiers, avis clients et actualités de l'entreprise.</p>
                         </a>
                     </div>
                     <div class="col-md-4">
-                        <a href="https://www.tiktok.com/@eco.fenetre_77140" target="_blank" class="social-card">
+                        <a href="https://www.tiktok.com/@eco.fenetre_77140" target="_blank" rel="noopener" class="social-card">
                             <i class="fa-brands fa-tiktok icon-social"></i>
                             <h3>@eco.fenetre_77140</h3>
-                            <p>Nos chantiers, astuces déco et coulisses de l'atelier en vidéo.</p>
+                            <p>Nos chantiers, avant/après et coulisses de pose en vidéo.</p>
                         </a>
                     </div>
                 </div>
 
-                <h3 class="display-font fs-4 mb-4">Nos partenaires fabricants</h3>
+                <hr class="section-divider my-5">
+
+                <div class="panel-heading">
+                    <h2 class="display-font">Nos partenaires fabricants</h2>
+                    <p>Nous sélectionnons des fabricants français et européens reconnus pour la fiabilité et les performances thermiques de leurs menuiseries.</p>
+                </div>
                 <div class="row g-3 justify-content-center">
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.la-toulousaine.com/fr/" target="_blank" class="partner-tile"><img src="images/toulousaine.jpeg" alt="La Toulousaine" class="partner-logo"></a></div>
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.akraplast.fr/" target="_blank" class="partner-tile"><img src="images/akraplast.jpeg" alt="Akraplast" class="partner-logo"></a></div>
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://volets-thiebaut.com/" target="_blank" class="partner-tile"><img src="images/voletthiebaut.jpeg" alt="Thiebaut" class="partner-logo"></a></div>
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://cloheac.fr/" target="_blank" class="partner-tile"><img src="images/cloheac.jpeg" alt="Cloheac" class="partner-logo"></a></div>
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.belm.fr/" target="_blank" class="partner-tile"><img src="images/bel'm.jpeg" alt="Bel'M" class="partner-logo"></a></div>
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.stores-marquises.fr/" target="_blank" class="partner-tile"><img src="images/marquises.jpeg" alt="Marquises" class="partner-logo"></a></div>
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://groupe-millet.com/" target="_blank" class="partner-tile"><img src="images/millet.jpeg" alt="Millet" class="partner-logo"></a></div>
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://ksm-production.com/" target="_blank" class="partner-tile"><img src="images/ksm.jpeg" alt="KSM" class="partner-logo"></a></div>
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.bubendorff.com/" target="_blank" class="partner-tile"><img src="images/bubendorff.jpeg" alt="Bubendorff" class="partner-logo"></a></div>
-                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.simpproduction.fr/" target="_blank" class="partner-tile"><img src="images/simp.jpeg" alt="Simp Production" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.la-toulousaine.com/fr/" target="_blank" rel="noopener" class="partner-tile"><img src="images/toulousaine.jpeg" alt="La Toulousaine" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.akraplast.fr/" target="_blank" rel="noopener" class="partner-tile"><img src="images/akraplast.jpeg" alt="Akraplast" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://volets-thiebaut.com/" target="_blank" rel="noopener" class="partner-tile"><img src="images/voletthiebaut.jpeg" alt="Thiebaut" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://cloheac.fr/" target="_blank" rel="noopener" class="partner-tile"><img src="images/cloheac.jpeg" alt="Cloheac" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.belm.fr/" target="_blank" rel="noopener" class="partner-tile"><img src="images/bel'm.jpeg" alt="Bel'M" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.stores-marquises.fr/" target="_blank" rel="noopener" class="partner-tile"><img src="images/marquises.jpeg" alt="Marquises" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://groupe-millet.com/" target="_blank" rel="noopener" class="partner-tile"><img src="images/millet.jpeg" alt="Millet" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://ksm-production.com/" target="_blank" rel="noopener" class="partner-tile"><img src="images/ksm.jpeg" alt="KSM" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.bubendorff.com/" target="_blank" rel="noopener" class="partner-tile"><img src="images/bubendorff.jpeg" alt="Bubendorff" class="partner-logo"></a></div>
+                    <div class="col-6 col-md-4 col-lg-2"><a href="https://www.simpproduction.fr/" target="_blank" rel="noopener" class="partner-tile"><img src="images/simp.jpeg" alt="Simp Production" class="partner-logo"></a></div>
                 </div>
             </div>
         </section>
@@ -856,22 +1176,84 @@
             <div class="container panel-section container-narrow">
                 <div class="contact-banner">
                     <i class="fa-solid fa-bolt"></i>
-                    <div><h3>Devis gratuit sous 24h</h3><p>Décrivez-nous votre projet, nous revenons vers vous rapidement.</p></div>
+                    <div><h3>Devis gratuit sous 24h</h3><p>Remplissez votre demande en 30 secondes ou appelez-nous directement.</p></div>
                 </div>
 
-                <p class="finish-note" id="finishNote" hidden>Finition choisie : <strong></strong>. Elle sera mentionnée dans votre mail de demande de devis.</p>
+                <!-- Encart finition masqué tant qu'aucune finition n'est choisie -->
+                <div class="finish-note" id="finishNote" hidden>
+                    <span><i class="fa-solid fa-palette me-2" style="color:var(--sauge);"></i>Finition sélectionnée : <strong id="finishNoteValue"></strong></span>
+                    <button type="button" class="btn-clear-finish" id="clearFinishBtn" aria-label="Retirer la finition sélectionnée"><i class="fa-solid fa-xmark"></i></button>
+                </div>
 
-                <a href="https://www.google.com/maps/search/?api=1&query=18+Rue+Gaston+Darley+77140+Nemours" target="_blank" class="contact-line">
-                    <span class="contact-icon"><i class="fa-solid fa-map-pin"></i></span>
-                    <span><strong>18 Rue Gaston Darley, 77140 Nemours</strong><small>Ouvrir dans Google Maps</small></span>
-                </a>
+                <!-- FORMULAIRE DE DEVIS DIRECT (sans dépendre uniquement de mailto) -->
+                <div class="quote-form-card">
+                    <h3 class="display-font fs-4 mb-1">Demander un chiffrage gratuit</h3>
+                    <p class="small text-muted-soft mb-4">Sans engagement — réponse directe par un artisan menuisier.</p>
+
+                    <form id="quoteForm" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label-eco d-block">Votre projet concerne :</label>
+                            <div class="project-chips" id="projectChips">
+                                <button type="button" class="project-chip selected" data-value="Fenêtres">Fenêtres</button>
+                                <button type="button" class="project-chip" data-value="Volets">Volets</button>
+                                <button type="button" class="project-chip" data-value="Porte d'entrée / garage">Porte</button>
+                                <button type="button" class="project-chip" data-value="Baie vitrée">Baie vitrée</button>
+                                <button type="button" class="project-chip" data-value="Plusieurs menuiseries">Rénovation complète</button>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="clientName" class="form-label-eco">Nom et prénom *</label>
+                                <input type="text" id="clientName" class="form-control-eco" placeholder="Ex. Jean Dupont" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="clientPhone" class="form-label-eco">Téléphone *</label>
+                                <input type="tel" id="clientPhone" class="form-control-eco" placeholder="Ex. 06 12 34 56 78" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="clientCity" class="form-label-eco">Ville ou code postal *</label>
+                                <input type="text" id="clientCity" class="form-control-eco" placeholder="Ex. Nemours (77140)" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="clientMaterial" class="form-label-eco">Matériau souhaité</label>
+                                <select id="clientMaterial" class="form-select-eco">
+                                    <option value="À définir ensemble">Je souhaite être conseillé</option>
+                                    <option value="PVC">PVC haute isolation</option>
+                                    <option value="Aluminium">Aluminium</option>
+                                    <option value="Mixte Bois / Alu">Mixte Bois / Alu</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="clientMsg" class="form-label-eco">Précisions (nombre d'ouvertures, dimensions approximatives...)</label>
+                            <textarea id="clientMsg" rows="3" class="form-control-eco" placeholder="Ex. Remplacement de 3 fenêtres et 1 porte-fenêtre en rénovation..."></textarea>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn-primary-eco flex-grow-1"><i class="fa-solid fa-paper-plane me-2"></i>Envoyer ma demande de devis</button>
+                            <button type="button" id="copyQuoteBtn" class="btn-outline-eco btn-sm-eco" title="Copier le récapitulatif"><i class="fa-regular fa-copy me-1"></i>Copier</button>
+                        </div>
+
+                        <div class="form-feedback" id="formFeedback" hidden></div>
+                    </form>
+                </div>
+
                 <a href="tel:0987568180" class="contact-line">
                     <span class="contact-icon"><i class="fa-solid fa-phone"></i></span>
-                    <span><strong>09 87 56 81 80</strong><small>Cliquer pour appeler</small></span>
+                    <span><strong>09 87 56 81 80</strong><small>Appel direct atelier & devis</small></span>
                 </a>
                 <a href="mailto:ecofenetre45@gmail.com" class="contact-line" id="mailLink">
                     <span class="contact-icon"><i class="fa-regular fa-envelope"></i></span>
-                    <span><strong>ecofenetre45@gmail.com</strong><small>Envoyer un mail</small></span>
+                    <span><strong>ecofenetre45@gmail.com</strong><small>Envoyer un mail directement</small></span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=18+Rue+Gaston+Darley+77140+Nemours" target="_blank" rel="noopener" class="contact-line">
+                    <span class="contact-icon"><i class="fa-solid fa-map-pin"></i></span>
+                    <span><strong>18 Rue Gaston Darley, 77140 Nemours</strong><small>Ouvrir dans Google Maps</small></span>
                 </a>
 
                 <div class="hours-card">
@@ -887,6 +1269,11 @@
 
     </main>
 
+    <div class="eco-lightbox" id="ecoLightbox" hidden onclick="closeLightbox(event)">
+        <button type="button" class="eco-lightbox-close" aria-label="Fermer l'aperçu" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+        <img id="ecoLightboxImg" src="" alt="">
+    </div>
+
     <footer>
         <div class="container">
             <div class="row align-items-center gy-4">
@@ -897,26 +1284,26 @@
                     </div>
                 </div>
                 <div class="col-md-4 text-center">
-                    <p class="small text-muted-soft mb-0">Menuiserie artisanale à Nemours, Seine-et-Marne.</p>
+                    <p class="small text-muted-soft mb-0">Menuiserie artisanale certifiée RGE à Nemours, Seine-et-Marne.</p>
                 </div>
                 <div class="col-md-4 text-center text-md-end">
                     <div class="d-flex justify-content-center justify-content-md-end gap-3">
-                        <a href="https://www.instagram.com/eco_fenetre77/" target="_blank" class="footer-social"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/profile.php?id=61590078922037" target="_blank" class="footer-social"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://www.tiktok.com/@eco.fenetre_77140" target="_blank" class="footer-social"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.instagram.com/eco_fenetre77/" target="_blank" rel="noopener" class="footer-social" aria-label="Instagram Eco Fenêtre"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61590078922037" target="_blank" rel="noopener" class="footer-social" aria-label="Facebook Eco Fenêtre"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@eco.fenetre_77140" target="_blank" rel="noopener" class="footer-social" aria-label="TikTok Eco Fenêtre"><i class="fa-brands fa-tiktok"></i></a>
                     </div>
                 </div>
             </div>
             <hr class="section-divider mt-5 mb-4">
-            <p class="small text-muted-soft text-center mb-0">© 2026 Eco Fenêtre — 18 Rue Gaston Darley, 77140 Nemours</p>
+            <p class="small text-muted-soft text-center mb-0">© 2026 Eco Fenêtre — 18 Rue Gaston Darley, 77140 Nemours • Garantie décennale & RGE</p>
         </div>
     </footer>
 
     <script>
         var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var selectedFinishName = '';
 
-        /* ---------- Paysage dans les fenêtres ----------
-           Pour utiliser votre propre photo : ajoutez images/paysage.jpg (sinon un paysage peint s'affiche) */
+        /* ---------- Paysage dans les fenêtres ---------- */
         var landscapeCanvas = (function () {
             var W = 512, H = 700, hz = 470;
             var c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -1013,6 +1400,149 @@
         }
         window.activateTab = activateTab;
         document.body.setAttribute('data-tab', 'accueil');
+
+        /* ---------- Gestion finition sélectionnée ---------- */
+        function updateFinishDisplay(name) {
+            selectedFinishName = name || '';
+            var note = document.getElementById('finishNote');
+            var valEl = document.getElementById('finishNoteValue');
+            if (!note || !valEl) return;
+            if (selectedFinishName) {
+                valEl.textContent = selectedFinishName;
+                note.hidden = false;
+            } else {
+                valEl.textContent = '';
+                note.hidden = true;
+            }
+        }
+        var clearFinishBtn = document.getElementById('clearFinishBtn');
+        if (clearFinishBtn) {
+            clearFinishBtn.addEventListener('click', function () { updateFinishDisplay(''); });
+        }
+
+        /* ---------- Formulaire de devis interactif ---------- */
+        (function () {
+            var chips = document.querySelectorAll('.project-chip');
+            var selectedTypes = ['Fenêtres'];
+
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    chip.classList.toggle('selected');
+                    selectedTypes = Array.prototype.slice.call(document.querySelectorAll('.project-chip.selected'))
+                        .map(function (el) { return el.getAttribute('data-value'); });
+                });
+            });
+
+            function buildQuoteText() {
+                var name = (document.getElementById('clientName').value || '').trim();
+                var phone = (document.getElementById('clientPhone').value || '').trim();
+                var city = (document.getElementById('clientCity').value || '').trim();
+                var mat = document.getElementById('clientMaterial').value;
+                var msg = (document.getElementById('clientMsg').value || '').trim();
+                var types = selectedTypes.length ? selectedTypes.join(', ') : 'Non précisé';
+
+                var lines = [
+                    'Bonjour Eco Fenêtre,',
+                    '',
+                    'Je souhaite obtenir un devis gratuit pour mon projet :',
+                    '- Menuiseries : ' + types,
+                    '- Matériau souhaité : ' + mat
+                ];
+                if (selectedFinishName) lines.push('- Finition repérée sur le site : ' + selectedFinishName);
+                if (city) lines.push('- Commune : ' + city);
+                if (msg) lines.push('- Détails : ' + msg);
+                lines.push('');
+                lines.push('Mes coordonnées :');
+                if (name) lines.push('- Nom : ' + name);
+                if (phone) lines.push('- Téléphone : ' + phone);
+                return lines.join('\n');
+            }
+
+            var form = document.getElementById('quoteForm');
+            var feedback = document.getElementById('formFeedback');
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var nameEl = document.getElementById('clientName');
+                    var phoneEl = document.getElementById('clientPhone');
+                    var cityEl = document.getElementById('clientCity');
+
+                    if (!nameEl.value.trim() || !phoneEl.value.trim() || !cityEl.value.trim()) {
+                        feedback.innerHTML = '<i class="fa-solid fa-circle-exclamation me-2"></i>Merci de renseigner votre nom, votre téléphone et votre ville pour que nous puissions vous rappeler.';
+                        feedback.hidden = false;
+                        return;
+                    }
+
+                    var subject = 'Demande de devis (' + (selectedTypes.join(', ') || 'Menuiserie') + ') — ' + nameEl.value.trim();
+                    var body = buildQuoteText();
+                    var mailtoUrl = 'mailto:ecofenetre45@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+                    feedback.innerHTML = '<strong>Demande prête !</strong> Votre messagerie va s'ouvrir avec toutes vos informations pré-remplies. Si rien ne s'ouvre sur votre téléphone, <a href="' + mailtoUrl + '" class="fw-bold text-decoration-underline">cliquez ici</a> ou appelez-nous directement au <a href="tel:0987568180" class="fw-bold text-decoration-underline">09 87 56 81 80</a>.';
+                    feedback.hidden = false;
+
+                    window.location.href = mailtoUrl;
+                });
+            }
+
+            var copyBtn = document.getElementById('copyQuoteBtn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function () {
+                    var txt = buildQuoteText();
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(txt).then(function () {
+                            copyBtn.innerHTML = '<i class="fa-solid fa-check me-1"></i>Copié !';
+                            setTimeout(function () { copyBtn.innerHTML = '<i class="fa-regular fa-copy me-1"></i>Copier'; }, 2200);
+                        });
+                    }
+                });
+            }
+        })();
+
+        /* ---------- Filtres chantiers, Lightbox & Devis projet similaire ---------- */
+        (function () {
+            var filterBtns = document.querySelectorAll('.chantier-filter-btn');
+            var items = document.querySelectorAll('.chantier-item');
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var cat = btn.getAttribute('data-filter');
+                    filterBtns.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    items.forEach(function (item) {
+                        item.style.display = (cat === 'all' || item.getAttribute('data-cat') === cat) ? '' : 'none';
+                    });
+                });
+            });
+        })();
+
+        function openLightbox(src, alt) {
+            var lb = document.getElementById('ecoLightbox');
+            var img = document.getElementById('ecoLightboxImg');
+            if (!lb || !img) return;
+            img.src = src;
+            img.alt = alt || 'Réalisation Eco Fenêtre';
+            lb.hidden = false;
+        }
+        function closeLightbox(e) {
+            if (e && e.target && e.target.id === 'ecoLightboxImg') return;
+            var lb = document.getElementById('ecoLightbox');
+            if (lb) lb.hidden = true;
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        function requestSimilarProject(chipValue, detailText) {
+            document.querySelectorAll('.project-chip').forEach(function (c) {
+                c.classList.toggle('selected', c.getAttribute('data-value') === chipValue);
+            });
+            var msgEl = document.getElementById('clientMsg');
+            if (msgEl && detailText) msgEl.value = detailText + ' : ';
+            activateTab('contact');
+        }
+        window.openLightbox = openLightbox;
+        window.closeLightbox = closeLightbox;
+        window.requestSimilarProject = requestSimilarProject;
 
         /* ---------- Apparition progressive (services + étapes) ---------- */
         (function () {
@@ -1125,7 +1655,7 @@
                 renderer.setClearColor(0x000000, 0);
                 var cv = renderer.domElement;
                 cv.setAttribute('role', 'img');
-                cv.setAttribute('aria-label', 'Fenêtre en 3D : faites glisser pour la tourner, touchez pour l\'ouvrir');
+                cv.setAttribute('aria-label', 'Fenêtre en 3D : faites glisser pour la tourner, touchez pour l'ouvrir');
                 cv.style.touchAction = 'pan-y';
                 holder.appendChild(cv);
 
@@ -1138,7 +1668,6 @@
 
                 function col(hex) { return new T.Color(hex).convertSRGBToLinear(); }
 
-                /* Reflets pour le verre et le métal */
                 var env = null;
                 try {
                     var ec = document.createElement('canvas');
@@ -1158,7 +1687,6 @@
                     et.dispose(); pm.dispose();
                 } catch (e) { env = null; }
 
-                /* Matières */
                 var frameMat = new T.MeshStandardMaterial({ color: col('#EDEBE5'), roughness: 0.5, metalness: 0 });
                 var sealMat = new T.MeshStandardMaterial({ color: col('#23282b'), roughness: 0.8, metalness: 0 });
                 var sillMat = new T.MeshStandardMaterial({ color: col('#D9D2C2'), roughness: 0.85, metalness: 0 });
@@ -1188,7 +1716,6 @@
                 }
                 var streakMat = new T.MeshBasicMaterial({ map: streakTexture(), transparent: true, opacity: 0.75, depthWrite: false });
 
-                /* Paysage visible à travers la vitre */
                 function landscapeTexture() {
                     var t = new T.CanvasTexture(landscapeCanvas);
                     t.encoding = T.sRGBEncoding;
@@ -1197,7 +1724,6 @@
                     return t;
                 }
 
-                /* Cadre rectangulaire composé de 4 barres */
                 function bars(w, h, t, d, mat) {
                     var g = new T.Group();
                     var top = new T.Mesh(new T.BoxGeometry(w, t, d), mat); top.position.y = h / 2 - t / 2;
@@ -1241,7 +1767,6 @@
                 var sashR = makeSash(sw, sh); sashR.position.x = -sw / 2; pivotR.add(sashR);
                 win.add(pivotL); win.add(pivotR);
 
-                /* Poignée */
                 var plate = new T.Mesh(new T.BoxGeometry(0.1, 0.34, 0.04), metalMat);
                 plate.position.set(-sw / 2 + 0.1, 0, 0.17);
                 sashR.add(plate);
@@ -1249,7 +1774,6 @@
                 lever.position.set(-sw / 2 + 0.1, -0.14, 0.22);
                 sashR.add(lever);
 
-                /* Charnières */
                 [-1.2, 1.2].forEach(function (y) {
                     [-Wo / 2, Wo / 2].forEach(function (x) {
                         var hg = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.3, 14), metalMat);
@@ -1258,12 +1782,10 @@
                     });
                 });
 
-                /* Lumières */
                 scene.add(new T.AmbientLight(0xffffff, 0.2));
                 var key = new T.DirectionalLight(0xfff1dd, 0.85); key.position.set(4, 6, 7); scene.add(key);
                 var rim = new T.DirectionalLight(0xa9d8ff, 0.35); rim.position.set(-5, 2, -4); scene.add(rim);
 
-                /* Finitions */
                 var FIN = {
                     blanc: { n: 'Blanc', c: '#EDEBE5', r: 0.5 },
                     anthracite: { n: 'Anthracite', c: '#3A3F43', r: 0.38 },
@@ -1283,7 +1805,6 @@
                 }
                 swatches.forEach(function (b) { b.addEventListener('click', function () { setFinish(b.getAttribute('data-finish')); }); });
 
-                /* Ouvrir / fermer */
                 var openNow = 0, openTarget = 0, userToggled = false;
                 var toggleBtn = document.getElementById('toggleSash');
                 function syncLabel() { toggleBtn.querySelector('span').textContent = openTarget ? 'Fermer la fenêtre' : 'Ouvrir la fenêtre'; }
@@ -1291,19 +1812,16 @@
                 toggleBtn.addEventListener('click', toggle);
                 setTimeout(function () { if (!userToggled) { openTarget = 1; syncLabel(); } }, 900);
 
-                /* Demande de devis avec la finition */
                 document.getElementById('finishQuote').addEventListener('click', function () {
                     var f = FIN[current];
+                    updateFinishDisplay(f.n);
                     var subject = 'Demande de devis — fenêtre finition ' + f.n;
                     var body = 'Bonjour,\n\nJe souhaite un devis pour une fenêtre, finition ' + f.n + '.\n\nMon projet :\n';
                     var link = document.getElementById('mailLink');
                     if (link) link.href = 'mailto:ecofenetre45@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-                    var note = document.getElementById('finishNote');
-                    if (note) { note.querySelector('strong').textContent = f.n; note.hidden = false; }
                     activateTab('contact');
                 });
 
-                /* Taille et cadrage */
                 function resize() {
                     var w = holder.clientWidth, h = holder.clientHeight;
                     if (!w || !h) return;
@@ -1318,7 +1836,6 @@
                 if ('ResizeObserver' in window) new ResizeObserver(resize).observe(holder); else window.addEventListener('resize', resize);
                 resize();
 
-                /* Interaction : glisser pour tourner, toucher pour ouvrir */
                 var rotY = -0.5, rotX = 0.08, tgtY = 0.35, tgtX = 0.06;
                 var drag = false, moved = false, sx = 0, sRot = 0, t0 = 0, lastTouch = 0;
                 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -1345,7 +1862,6 @@
                 });
                 cv.addEventListener('pointercancel', function () { drag = false; });
 
-                /* Boucle d'animation */
                 var raf = 0, inView = true;
                 function frame() {
                     raf = requestAnimationFrame(frame);
